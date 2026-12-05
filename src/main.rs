@@ -24,7 +24,7 @@ async fn main() -> std::io::Result<()> {
     let app_data = web::Data::new(AppState { cache });
 
     let args: Vec<String> = args().collect();
-    let port: i32 = match args.len() {
+    let port: u16 = match args.len() {
         2 => args[1].parse().unwrap(),
         1 => 8662,
         _ => panic!("Invalid number of args!"),
