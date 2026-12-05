@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Link</title>
+</head>
+<body>
+  <h1>Link</h1>
+
+  <form id="add-form" action="/add" method="post">
+    <label>URL
+      <input type="url" name="link" required size="60" placeholder="https://example.com">
+    </label>
+    <button type="submit">Shorten</button>
+  </form>
+
+  <p>ID: <output id="result"></output></p>
+
+  <script>
+    const form = document.getElementById('add-form');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      result.textContent = '...';
+
+      const res = await fetch('/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ link: form.link.value })
+      });
+
+      result.textContent = res.ok
+        ? await res.text()
+        : `error ${res.status}: ${await res.text()}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[package]
+name = "Link"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = "4.20.0"
+moka = {version = "0.12.16", features=["sync"]}
+rand = "0.10.4"
+serde = {version = "1.0.229", features = [ "derive" ]}
